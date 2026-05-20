@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Résumé — Physiologie Oculaire</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2230;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #f78166;
+    --accent4: #d2a8ff;
+    --accent5: #ffa657;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0d1117 0%, #1a2332 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 0 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '👁';
+    position: absolute;
+    font-size: 300px;
+    opacity: 0.025;
+    top: -60px; left: 50%; transform: translateX(-50%);
+    pointer-events: none;
+  }
+  header .subtitle {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  header h1 span { color: var(--accent); }
+  header p.desc {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin: 40px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 32px;
+  }
+  .toc-title {
+    grid-column: 1/-1;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .toc a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 3px 0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    transition: color .2s;
+  }
+  .toc a:hover { color: var(--accent); }
+  .toc a .num {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    min-width: 20px;
+  }
+
+  /* ── CHAPTER HEADER ── */
+  .chapter {
+    margin-top: 56px;
+  }
+  .chapter-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .chapter-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .chapter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .chapter .chapter-sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 32px;
+  }
+  .section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent4);
+    margin-bottom: 10px;
+    padding-left: 14px;
+    border-left: 3px solid var(--accent4);
+  }
+  .section h4 {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent5);
+    margin: 16px 0 6px;
+  }
+  .section p {
+    color: var(--text);
+    margin-bottom: 10px;
+    font-size: 14.5px;
+  }
+
+  /* ── CARDS GRID ── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .card.blue::before { background: var(--accent); }
+  .card.green::before { background: var(--accent2); }
+  .card.red::before { background: var(--accent3); }
+  .card.purple::before { background: var(--accent4); }
+  .card.orange::before { background: var(--accent5); }
+
+  .card-icon { font-size: 24px; margin-bottom: 10px; }
+  .card h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 8px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .card p { font-size: 13px; color: var(--muted); margin: 0; }
+  .card .tag {
+    display: inline-block;
+    background: #21262d;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 11px;
+    padding: 2px 7px;
+    color: var(--accent);
+    margin-top: 8px;
+  }
+
+  /* ── TABLE ── */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 16px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  thead th {
+    background: var(--surface2);
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+  }
+  tbody tr:nth-child(odd) { background: var(--surface); }
+  tbody tr:nth-child(even) { background: #12171e; }
+  tbody td {
+    padding: 10px 16px;
+    color: var(--text);
+    border-top: 1px solid #1e2530;
+    vertical-align: top;
+  }
+  tbody td:first-child { font-weight: 600; color: var(--white); }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight {
+    background: linear-gradient(135deg, #161b22, #1c2230);
+    border: 1px solid #21262d;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  .highlight.warn { border-left-color: var(--accent3); }
+  .highlight.success { border-left-color: var(--accent2); }
+  .highlight.purple { border-left-color: var(--accent4); }
+  .highlight strong { color: var(--white); }
+
+  /* ── MUSCLE TABLE ── */
+  .muscle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .muscle-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .muscle-card .name {
+    font-weight: 600;
+    color: var(--white);
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .muscle-card .action {
+    color: var(--accent2);
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .muscle-card .nerve {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .muscle-card .nerve span {
+    color: var(--accent5);
+    font-weight: 600;
+  }
+
+  /* ── PATHWAY ── */
+  .pathway {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    align-items: center;
+    margin: 16px 0;
+  }
+  .pathway-step {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .pathway-arrow {
+    color: var(--accent);
+    font-size: 18px;
+    padding: 0 6px;
+  }
+
+  /* ── PILLS ── */
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .pill {
+    background: #21262d;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .pill.accent { border-color: var(--accent); color: var(--accent); }
+  .pill.green { border-color: var(--accent2); color: var(--accent2); }
+  .pill.red { border-color: var(--accent3); color: var(--accent3); }
+  .pill.purple { border-color: var(--accent4); color: var(--accent4); }
+
+  /* ── DIVIDER ── */
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  /* ── KEY FACTS BAR ── */
+  .keyfacts {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .keyfact { text-align: center; }
+  .keyfact .val {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .keyfact .label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px 0 20px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">Cours Complet · Février 2026</div>
+  <h1>Physiologie <span>Oculaire</span></h1>
+  <p class="desc">Résumé complet — Structure de l'œil · Muscles extrinsèques · Physiologie de la vision</p>
+</header>
+
+<div class="container">
+
+  <!-- TABLE OF CONTENTS -->
+  <nav class="toc">
+    <div class="toc-title">📋 Plan du résumé</div>
+    <a href="#s1"><span class="num">I</span> Structure de l'œil & éléments constitutifs</a>
+    <a href="#s2"><span class="num">II</span> Les muscles extrinsèques</a>
+    <a href="#s3"><span class="num">III</span> Lumière, réfraction & optique</a>
+    <a href="#s4"><span class="num">IV</span> Accommodation & vision rapprochée</a>
+    <a href="#s5"><span class="num">V</span> Défauts de réfraction</a>
+    <a href="#s6"><span class="num">VI</span> La rétine & les photorécepteurs</a>
+    <a href="#s7"><span class="num">VII</span> Chimie des pigments visuels</a>
+    <a href="#s8"><span class="num">VIII</span> Stimulation des photorécepteurs</a>
+    <a href="#s9"><span class="num">IX</span> Vision des couleurs & dyschromatopsies</a>
+    <a href="#s10"><span class="num">X</span> Adaptation à la lumière</a>
+    <a href="#s11"><span class="num">XI</span> Voie visuelle</a>
+    <a href="#s12"><span class="num">XII</span> Traitement visuel</a>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- CHAPTER I — STRUCTURE -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="chapter" id="s1">
+    <div class="chapter-label">Chapitre I · C1</div>
+    <h2>Structure de l'œil & éléments constitutifs</h2>
+    <p class="chapter-sub">L'œil est assimilé à une caméra HD avec cornée (objectif), pupille (diaphragme), cristallin (autofocus) et rétine (capteur).</p>
+
+    <div class="keyfacts">
+      <div class="keyfact"><div class="val">70%</div><div class="label">récepteurs sensoriels dans les yeux</div></div>
+      <div class="keyfact"><div class="val">50%</div><div class="label">du cortex traite l'info visuelle</div></div>
+      <div class="keyfact"><div class="val">4 M</div><div class="label">cônes dans la rétine</div></div>
+      <div class="keyfact"><div class="val">100 M</div><div class="label">bâtonnets dans la rétine</div></div>
+      <div class="keyfact"><div class="val">3</div><div class="label">enveloppes (sclérotique / choroïde / rétine)</div></div>
+    </div>
+
+    <div class="cards">
+      <div class="card blue">
+        <div class="card-icon">🔵</div>
+        <h4>Cornée</h4>
+        <p>1ère lentille de l'œil. Avascularisée (transparence), très innervée (sensibilité). Produit la majorité de la réfraction (constante).</p>
+      </div>
+      <div class="card purple">
+        <div class="card-icon">⚫</div>
+        <h4>Pupille & Iris</h4>
+        <p>La pupille règle la quantité de lumière entrant. L'iris (partie colorée) agit comme diaphragme. Sa structure est unique → identification biométrique.</p>
+      </div>
+      <div class="card orange">
+        <div class="card-icon">🔮</div>
+        <h4>Cristallin</h4>
+        <p>2ème lentille, élastique. Autofocus grâce aux muscles ciliaires. Permet l'accommodation. Perd son élasticité avec l'âge → presbytie.</p>
+      </div>
+      <div class="card green">
+        <div class="card-icon">📸</div>
+        <h4>Rétine</h4>
+        <p>Convertit la lumière en influx nerveux. Cônes (vision centrale, couleurs, 3D) · Bâtonnets (vision périphérique, scotopique).</p>
+      </div>
+      <div class="card red">
+        <div class="card-icon">💧</div>
+        <h4>Humeur aqueuse</h4>
+        <p>Liquide transparent entre cornée et cristallin. Nourrit les structures avasculaires. Rôle mineur dans la réfraction.</p>
+      </div>
+      <div class="card blue">
+        <div class="card-icon">🫧</div>
+        <h4>Corps vitré</h4>
+        <p>Gel transparent entre cristallin et rétine. Maintient la forme du globe oculaire et la pression interne.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Autres structures essentielles</h3>
+      <div class="cards">
+        <div class="card purple">
+          <div class="card-icon">🧱</div>
+          <h4>Sclère (sclérotique)</h4>
+          <p>Enveloppe externe blanche, 1–2 mm. Protection mécanique du globe.</p>
+        </div>
+        <div class="card red">
+          <div class="card-icon">🔴</div>
+          <h4>Choroïde</h4>
+          <p>Riche en vaisseaux → nourrit la rétine. Pigmentée → empêche la réflexion interne. Se prolonge en corps ciliaire.</p>
+        </div>
+        <div class="card green">
+          <div class="card-icon">⚙️</div>
+          <h4>Corps ciliaire</h4>
+          <p>Muscles ciliaires → modifient la tension des ligaments → changent la forme du cristallin → accommodation.</p>
+        </div>
+        <div class="card orange">
+          <div class="card-icon">🟡</div>
+          <h4>Macula & Fovéa</h4>
+          <p>Macula = zone centrale la plus dense en cônes. Fovéola = centre absolu, que des cônes. Zone de vision la plus précise.</p>
+        </div>
+        <div class="card blue">
+          <div class="card-icon">🔵</div>
+          <h4>Papille optique (Point aveugle)</h4>
+          <p>Zone de sortie du nerf optique. Zéro photorécepteur → insensible à la lumière.</p>
+        </div>
+        <div class="card purple">
+          <div class="card-icon">💦</div>
+          <h4>Glandes lacrymales & Paupières</h4>
+          <p>Clignement toutes 3–7 sec. Les larmes nettoient, protègent et lubrifient. Réflexe de protection cornéenne.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- CHAPTER II — MUSCLES -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="chapter" id="s2">
+    <div class="chapter-label">Chapitre II · C2</div>
+    <h2>Les muscles extrinsèques de l'œil</h2>
+    <p class="chapter-sub">6 muscles s'insèrent sur la sclère, tous ancrés à l'anneau tendineux commun dans l'orbite. Permettent une mobilité sur 3 plans de l'espace (~180°).</p>
+
+    <div class="muscle-grid">
+      <div class="muscle-card">
+        <div class="name">Droit médial (interne)</div>
+        <div class="action">↔️ Adduction → tourne vers le nez</div>
+        <div class="nerve">Innervation : <span>NC III — Nerf oculomoteur</span></div>
+      </div>
+      <div class="muscle-card">
+        <div class="name">Droit latéral (externe)</div>
+        <div class="action">↔️ Abduction → tourne vers la tempe</div>
+        <div class="nerve">Innervation : <span>NC VI — Nerf abducens</span></div>
+      </div>
+      <div class="muscle-card">
+        <div class="name">Droit inférieur</div>
+        <div class="action">⬇️ Abaissement du regard + intorsion</div>
+        <div class="nerve">Innervation : <span>NC III — Nerf oculomoteur</span></div>
+      </div>
+      <div class="muscle-card">
+        <div class="name">Droit supérieur</div>
+        <div class="action">⬆️ Élévation du regard + intorsion</div>
+        <div class="nerve">Innervation : <span>NC III — Nerf oculomoteur</span></div>
+      </div>
+      <div class="muscle-card">
+        <div class="name">Oblique inférieur (petit oblique)</div>
+        <div class="action">⬆️↗️ Élévation + abduction + extorsion</div>
+        <div class="nerve">Innervation : <span>NC III — Nerf oculomoteur</span></div>
+      </div>
+      <div class="muscle-card">
+        <div class="name">Oblique supérieur (grand oblique)</div>
+        <div class="action">⬇️↙️ Abaissement + adduction + intorsion (via trochlée)</div>
+        <div class="nerve">Innervation : <span>NC IV — Nerf trochléaire</span></div>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <strong>Rôle clé :</strong> Le droit médial règle la <strong>convergence</strong> — rotation médiane des deux yeux vers un objet proche. Plus l'objet est proche, plus la convergence est forte.
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- CHAPTER III — LUMIÈRE & RÉFRACTION -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="chapter" id="s3">
+    <div class="chapter-label">Chapitre III · Physiologie</div>
+    <h2>Lumière, réfraction & optique</h2>
+    <p class="chapter-sub">La lumière visible s'étend de 380 à 780 nm. Elle est réfractée (déviée) 3 fois dans l'œil : à l'entrée de la cornée, à l'entrée du cristallin, à sa sortie.</p>
+
+    <div class="section">
+      <h3>Propriétés de la lumière</h3>
+      <div class="pills">
+        <span class="pill accent">Photons / quanta</span>
+        <span class="pill">300 000 km/s</span>
+        <span class="pill red">Rouge : 625-780 nm (moins d'énergie)</span>
+        <span class="pill purple">Violet : 380-420 nm (plus d'énergie)</span>
+        <span class="pill">Objets blancs → réfléchissent tout</span>
+        <span class="pill">Objets noirs → absorbent tout</span>
+      </div>
+      <p>La réfraction (déviation) se produit lorsque la lumière passe obliquement d'un milieu à un autre de densité différente. Plus l'angle d'incidence est grand, plus la déviation est forte.</p>
+    </div>
+
+    <div class="section">
+      <h3>Lentilles</h3>
+      <div class="cards">
+        <div class="card blue">
+          <h4>Lentille convexe (convergente)</h4>
+          <p>Plus épaisse au centre. Fait converger la lumière en un foyer. Image réelle, inversée. Plus convexe = distance focale courte.</p>
+          <span class="tag">Cristallin au repos</span>
+        </div>
+        <div class="card red">
+          <h4>Lentille concave (divergente)</h4>
+          <p>Plus épaisse en périphérie. Fait diverger la lumière. Distance focale plus longue.</p>
+          <span class="tag">Correction myopie</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Trajet de la lumière dans l'œil</h3>
+      <div class="pathway">
+        <div class="pathway-step">Cornée</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Humeur aqueuse</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Cristallin</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Corps vitré</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Couche nerveuse rétine</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Photorécepteurs</div>
+      </div>
+      <div class="highlight">
+        <strong>Cornée</strong> assure la majeure partie de la réfraction (constante). <strong>Cristallin</strong> est élastique, réfraction variable → accommodation.
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- CHAPTER IV — ACCOMMODATION -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="chapter" id="s4">
+    <div class="chapter-label">Chapitre IV · Physiologie</div>
+    <h2>Accommodation & vision rapprochée</h2>
+    <p class="chapter-sub">La vision de près nécessite 3 adaptations actives simultanées.</p>
+
+    <div class="section">
+      <h3>Vision éloignée (> 6 m)</h3>
+      <p>Rayons quasi parallèles → pas d'adaptation nécessaire. Muscles ciliaires relâchés → cristallin aplati au maximum → puissance de réfraction minimale. Le <strong>punctum remotum</strong> est à 6 m pour l'œil emmétrope.</p>
+    </div>
+
+    <div class="section">
+      <h3>3 adaptations pour la vision rapprochée</h3>
+      <div class="cards">
+        <div class="card blue">
+          <div class="card-icon">🔄</div>
+          <h4>1. Accommodation</h4>
+          <p>Contraction des muscles ciliaires → relâchement des ligaments suspenseurs → cristallin bombe → distance focale raccourcie → image nette sur la rétine. Commandée par les fibres parasympathiques du NC III.</p>
+        </div>
+        <div class="card green">
+          <div class="card-icon">🔵</div>
+          <h4>2. Contraction de la pupille</h4>
+          <p>Sphincter pupillaire → pupille réduite à 2 mm. Élimine les rayons trop divergents. Augmente la clarté de l'image et la profondeur de champ.</p>
+        </div>
+        <div class="card orange">
+          <div class="card-icon">👀</div>
+          <h4>3. Convergence des globes</h4>
+          <p>Droits médiaux → rotation médiane des deux yeux vers l'objet. Plus l'objet est proche, plus la convergence est forte (loucher = convergence max vers le nez).</p>
+        </div>
+      </div>
+      <p>Le <strong>punctum proximum</strong> (point le plus proche vu net) est à 20–25 cm chez le jeune adulte emmétrope.</p>
+      <div class="highlight warn">
+        <strong>Presbytie :</strong> perte progressive d'élasticité du cristallin après 45 ans → punctum proximum qui recule → port de lunettes pour la lecture.
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- CHAPTER V — DÉFAUTS DE RÉFRACTION -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="chapter" id="s5">
+    <div class="chapter-label">Chapitre V · Physiologie</div>
+    <h2>Défauts de réfraction</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Anomalie</th><th>Mécanisme</th><th>Symptôme</th><th>Correction</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Myopie</td>
+            <td>Cristallin trop convergent ou globe trop long</td>
+            <td>Vision floue de loin, nette de près</td>
+            <td>Verre concave (divergent)</td>
+          </tr>
+          <tr>
+            <td>Hypermétropie</td>
+            <td>Cristallin trop faible ou globe trop court</td>
+            <td>Vision floue de près, nette de loin</td>
+            <td>Verre convexe (convergent)</td>
+          </tr>
+          <tr>
+            <td>Astigmatisme</td>
+            <td>Inégalité de courbure du cristallin/cornée</td>
+            <td>Points vus comme des lignes floues</td>
+            <td>Verre cylindrique</td>
+          </tr>
+          <tr>
+            <td>Presbytie</td>
+            <td>Perte d'élasticité du cristallin (> 45 ans)</td>
+            <td>Vision de près insuffisante</td>
+            <td>Verres progressifs / lecture</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- CHAPTER VI — RÉTINE & PHOTORÉCEPTEURS -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="chapter" id="s6">
+    <div class="chapter-label">Chapitre VI · Physiologie</div>
+    <h2>La rétine & les photorécepteurs</h2>
+
+    <div class="section">
+      <h3>Structure de la rétine (10 couches)</h3>
+      <p>De l'extérieur vers l'intérieur :</p>
+      <div class="pills">
+        <span class="pill accent">1. Épithélium pigmentaire</span>
+        <span class="pill">2. Segments externes/internes photorécepteurs</span>
+        <span class="pill">3. Couche granuleuse externe</span>
+        <span class="pill">4. Noyaux cônes & bâtonnets</span>
+        <span class="pill">5. Couche granuleuse interne</span>
+        <span class="pill">6. Corps interneurones & cellules de Müller</span>
+        <span class="pill">8. Cellules ganglionnaires</span>
+        <span class="pill">9. Fibres optiques (axones non myélinisés)</span>
+        <span class="pill">10. Membrane limitante interne</span>
+      </div>
+      <div class="highlight">
+        L'<strong>épithélium pigmentaire</strong> phagocyte les segments externes des bâtonnets, empêche la diffusion de lumière, et reconvertit le <em>trans-rétinal</em> en <em>cis-rétinal</em>.
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Cônes vs Bâtonnets</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Critère</th><th>Bâtonnets</th><th>Cônes</th></tr></thead>
+          <tbody>
+            <tr><td>Nombre</td><td>~100 millions</td><td>~4 millions</td></tr>
+            <tr><td>Localisation</td><td>Périphérie rétinienne</td><td>Macula / fovéa</td></tr>
+            <tr><td>Type de vision</td><td>Scotopique (faible lumière)</td><td>Photopique (lumière du jour)</td></tr>
+            <tr><td>Définition</td><td>Faible</td><td>Haute</td></tr>
+            <tr><td>Couleurs</td><td>Non (nuances de gris)</td><td>Oui (3 types)</td></tr>
+            <tr><td>Pigment</td><td>Rhodopsine</td><td>Photopsines (S, M, L)</td></tr>
+            <tr><td>Seuil d'excitation</td><td>Très bas</td><td>Élevé</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Structure d'un photorécepteur</h3>
+      <div class="pathway">
+        <div class="pathway-step">Segment externe (disques = pigments)</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Cil de jonction</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Segment interne</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Corps cellulaire (noyau)</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Fibre interne</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Synapse → cellule bipolaire</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- CHAPTER VII — CHIMIE DES PIGMENTS -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="chapter" id="s7">
+    <div class="chapter-label">Chapitre VII · Physiologie</div>
+    <h2>Chimie des pigments visuels</h2>
+
+    <div class="highlight success">
+      <strong>Formule de base :</strong> Rétinal (dérivé de la vitamine A) + Opsine = Pigment visuel
+    </div>
+
+    <div class="section">
+      <h3>Le cycle du rétinal</h3>
+      <div class="pathway">
+        <div class="pathway-step">Vit. A (foie → sang)</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Rétinal 11-cis (entortillé) + Opsine → Pigment</div>
+        <div class="pathway-arrow">🌟</div>
+        <div class="pathway-step">Photon absorbé</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Rétinal tout-trans (droit)</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Séparation de l'opsine</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Cascade électrique</div>
+      </div>
+      <p>La reconversion <em>trans → cis</em> se fait dans l'épithélium pigmentaire, nécessite de l'ATP, dure quelques minutes. Le seul stade dépendant de la lumière est l'isomérisation 11-cis → tout-trans.</p>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- CHAPTER VIII — STIMULATION PHOTORÉCEPTEURS -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="chapter" id="s8">
+    <div class="chapter-label">Chapitre VIII · Physiologie</div>
+    <h2>Stimulation des photorécepteurs</h2>
+
+    <div class="section">
+      <h3>Bâtonnets — Rhodopsine</h3>
+      <p>Scotopsine + rétinal = <strong>Rhodopsine</strong> (pourpre). Absorption max à <strong>497 nm</strong> (vert). Disposée dans les membranes des milliers de disques.</p>
+
+      <h4>Dans l'obscurité (courant d'obscurité)</h4>
+      <p>Flux Na⁺ entrant → dépolarisation → canaux Ca²⁺ ouverts → libération continue de neurotransmetteur → cellules bipolaires stimulées.</p>
+
+      <h4>À la lumière</h4>
+      <p>Rhodopsine absorbée → dégradation du GMPc (second messager) → fermeture des canaux Na⁺ → <strong>hyperpolarisation</strong> → inhibition du neurotransmetteur.</p>
+
+      <div class="highlight warn">
+        ⚠️ <strong>Paradoxe :</strong> Les photorécepteurs sont <em>dépolarisés dans l'obscurité</em> et <em>hyperpolarisés à la lumière</em>. Seules les <strong>cellules ganglionnaires</strong> produisent de vrais potentiels d'action. Les autres neurones rétiniens → potentiels récepteurs.
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Cônes — Photopsines</h3>
+      <p>Même mécanisme général que la rhodopsine. Seuil d'excitation <strong>beaucoup plus élevé</strong> (lumière intense uniquement).</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>Nom</th><th>λ maximum</th><th>% de la rétine</th></tr></thead>
+          <tbody>
+            <tr><td>Cônes S</td><td>Bleus (Small wavelength)</td><td>420 nm</td><td>5–10 %</td></tr>
+            <tr><td>Cônes M</td><td>Verts (Middle wavelength)</td><td>530 nm</td><td>~45 %</td></tr>
+            <tr><td>Cônes L</td><td>Rouges (Long wavelength)</td><td>565 nm</td><td>~45 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="highlight purple">
+        Les spectres d'absorption se <strong>chevauchent</strong> → les couleurs intermédiaires résultent d'une activation combinée. Tous les cônes stimulés à parts égales → perception du <strong>blanc</strong>.
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- CHAPTER IX — VISION DES COULEURS -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="chapter" id="s9">
+    <div class="chapter-label">Chapitre IX · Physiologie</div>
+    <h2>Vision des couleurs & dyschromatopsies</h2>
+
+    <div class="section">
+      <h3>Perception chromatique</h3>
+      <p>L'homme perçoit <strong>256 échelons colorimétriques</strong> et <strong>3 000 sensations chromatiques</strong>. La compréhension ne se limite pas aux cônes : des voies <em>ON</em> (début de stimulation) et <em>OFF</em> (fin de stimulation) interviennent via les cellules bipolaires et ganglionnaires, avec des interactions en couples : <strong>bleu/jaune</strong> et <strong>vert/rouge</strong>.</p>
+      <p>La proximité des maxima rouge (565 nm) et vert (530 nm) contribue à la <strong>perception du relief</strong> via l'aberration chromatique.</p>
+    </div>
+
+    <div class="section">
+      <h3>Dyschromatopsies</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>Mécanisme</th><th>Trouble</th><th>Fréquence</th></tr></thead>
+          <tbody>
+            <tr><td>Monochromatie / Achromatopsie</td><td>Absence de tous les cônes</td><td>Vision en niveaux de gris</td><td>1/33 000</td></tr>
+            <tr><td>Protanopie (daltonisme)</td><td>Absence de cônes rouges</td><td>Aveugle au rouge (anérythrope). Confusions rouge-gris, vert-marron</td><td>1 % ♂</td></tr>
+            <tr><td>Deutéranopie (nagéliens)</td><td>Absence de cônes verts</td><td>Aveugle au vert (achlorope). Confusions gris-pourpre, vert-orange</td><td>1 % ♂</td></tr>
+            <tr><td>Tritanopie</td><td>Absence de cônes bleus</td><td>Aveugle au bleu (acyanope)</td><td>1/100 000 ♂</td></tr>
+            <tr><td>Trichromaties anormales</td><td>Défaut relatif d'un pigment</td><td>Vision sous-optimale des couleurs</td><td>8 % ♂</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Génétique</h4>
+      <p>Gènes rouge et vert sur le <strong>chromosome X</strong> (transmission récessive liée au sexe → surtout les hommes). Gène bleu sur le <strong>chromosome 7</strong> (autosomale). Certaines femmes peuvent être <em>quadrichromates</em> ou <em>pentachromates</em>.</p>
+
+      <h4>Diagnostic</h4>
+      <p><strong>Test d'Ishihara</strong> : planches de points colorés. Le sujet normal lit des chiffres que le dyschromate ne voit pas (ou voit différemment).</p>
+
+      <h4>Causes acquises</h4>
+      <p>Origine dégénérative, iatrogène (antibacillaires, antipaludéens), toxique (tabac, alcool), rétinienne ou névrite optique. Exemple historique : la «cataracte jaune» de <strong>Claude Monet</strong> (1840–1926).</p>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- CHAPTER X — ADAPTATION -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="chapter" id="s10">
+    <div class="chapter-label">Chapitre X · Physiologie</div>
+    <h2>Adaptation à la lumière</h2>
+
+    <div class="cards">
+      <div class="card orange">
+        <div class="card-icon">☀️</div>
+        <h4>Adaptation à la lumière (~60 sec)</h4>
+        <p>Passage obscurité → clarté. Rhodopsine dégradée instantanément → aveuglement temporaire. Les cônes prennent le relais en ~60 sec. Acuité augmente pendant 5–10 min. Sensibilité rétinienne ↓ mais acuité visuelle ↑.</p>
+      </div>
+      <div class="card blue">
+        <div class="card-icon">🌙</div>
+        <h4>Adaptation à l'obscurité (20–30 min)</h4>
+        <p>Passage clarté → obscurité. Bâtonnets dysfonctionnels au départ (rhodopsine décolorée). Accumulation progressive de rhodopsine. Processus beaucoup plus lent. La pupille se dilate pour laisser entrer plus de lumière.</p>
+      </div>
+      <div class="card red">
+        <div class="card-icon">🌑</div>
+        <h4>Cécité nocturne (hespéranopie)</h4>
+        <p>Carence en vitamine A → dysfonctionnement des bâtonnets. Suppléments de vit. A efficaces si administrés avant la dégénérescence. Même une faible carence en rhodopsine entrave la vision dans la pénombre.</p>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <strong>Réflexe photomoteur (pupillaire) :</strong> lumière intense → contraction du sphincter → pupille réduite. Origine dans le noyau prétectal du mésencéphale. Réflexe consensuel : éclairer un œil → les deux pupilles se contractent.
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- CHAPTER XI — VOIE VISUELLE -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="chapter" id="s11">
+    <div class="chapter-label">Chapitre XI · Physiologie</div>
+    <h2>Voie visuelle</h2>
+
+    <div class="section">
+      <h3>Trajet des influx nerveux</h3>
+      <div class="pathway">
+        <div class="pathway-step">Cellules ganglionnaires (potentiels d'action)</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Nerf optique</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Chiasma optique (croisement fibres nasales)</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Tractus optiques</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Corps géniculés latéraux (thalamus)</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Radiation optique</div>
+        <div class="pathway-arrow">→</div>
+        <div class="pathway-step">Cortex occipital (aire visuelle primaire)</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Chiasma optique — règle clé</h3>
+      <div class="highlight">
+        Les fibres de la partie <strong>nasale (interne)</strong> de chaque rétine croisent au chiasma. Les fibres <strong>temporales (externes)</strong> restent homolatérales. → Chaque tractus optique reçoit des informations du <strong>champ visuel controlatéral</strong>.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Lésion</th><th>Conséquence visuelle</th></tr></thead>
+          <tbody>
+            <tr><td>Œil gauche ou nerf optique</td><td>Cécité totale gauche + perte vision stéréoscopique</td></tr>
+            <tr><td>Chiasma (centre)</td><td>Hémianopsie bitemporale</td></tr>
+            <tr><td>Tractus optique droit / aire visuelle droite</td><td>Hémianopsie gauche (perte moitié gauche du champ visuel)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Vision binoculaire & stéréoscopique</h3>
+      <p>Champ visuel de <strong>~170°</strong> par œil avec large chevauchement. Les deux images légèrement différentes sont «fusionnées» par le cortex → <strong>vision du relief</strong>. Certaines fibres se projettent directement vers les <strong>tubercules quadrijumeaux supérieurs</strong> (réflexes oculomoteurs) et les <strong>noyaux prétectaux</strong> (réflexe pupillaire).</p>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- CHAPTER XII — TRAITEMENT VISUEL -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="chapter" id="s12">
+    <div class="chapter-label">Chapitre XII · Physiologie</div>
+    <h2>Traitement visuel</h2>
+
+    <div class="section">
+      <h3>Traitement rétinien</h3>
+      <p>Les cellules ganglionnaires déchargent en continu (20–30 Hz). Leur activité est modulée par des <strong>champs récepteurs ON/OFF</strong> circulaires concentriques.</p>
+      <div class="cards">
+        <div class="card green">
+          <h4>Champ ON-centre</h4>
+          <p>Lumière au centre → stimulation de la cellule ganglionnaire. Lumière en périphérie → inhibition.</p>
+        </div>
+        <div class="card red">
+          <h4>Champ OFF-centre</h4>
+          <p>Lumière au centre → inhibition. Lumière en périphérie → stimulation.</p>
+        </div>
+      </div>
+
+      <div class="highlight">
+        <strong>Antagonisme centre-périphérie :</strong> accentue les contrastes. Les <strong>cellules horizontales</strong> (voie indirecte) transportent l'inhibition latérale. Les <strong>cellules amacrines</strong> exercent des effets inhibiteurs temporaires sur les cellules ganglionnaires.
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Traitement thalamique</h3>
+      <p>Les <strong>corps géniculés latéraux</strong> relaient le signal, isolent les axones des deux yeux et précisent les contrastes. Les synapses provenant du <em>centre</em> de la rétine (cônes) sont beaucoup plus nombreuses → thalamus spécialisé dans la <strong>vision détaillée des couleurs</strong>.</p>
+    </div>
+
+    <div class="section">
+      <h3>Traitement cortical</h3>
+      <div class="cards">
+        <div class="card blue">
+          <h4>Neurones simples</h4>
+          <p>Champ récepteur = groupe de champs ganglionnaires de même orientation. Réagissent aux <strong>lignes droites et contrastes</strong>.</p>
+        </div>
+        <div class="card purple">
+          <h4>Neurones complexes</h4>
+          <p>Champ récepteur couvre plusieurs neurones simples. Réaction maintenue tant qu'un des neurones simples est activé → permettent de <strong>suivre le mouvement</strong>.</p>
+        </div>
+        <div class="card orange">
+          <h4>Autres neurones</h4>
+          <p>Spécialisés dans la <strong>couleur</strong> ou les indices de la <strong>vision stéréoscopique</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  Résumé compilé à partir des cours : <em>L'œil Humain (C1)</em> · <em>Muscles de l'œil (C2)</em> · <em>Physiologie Oculaire — Cours Complet (Février 2026)</em>
+</footer>
+
+</body>
+</html>
